@@ -8,9 +8,13 @@ url = sys.argv[1]
 page = httpx.get(url)
 soup = BeautifulSoup(page.text, "html.parser")
 
-anchor = soup.select_one("div.remove_sub_text > a")
-jam_id = anchor["href"].split("/")[2]
+btn = soup.select_one("button.join_jam_btn")
+jam_id = btn["data-href"].split("/")[2]
 
-entries = httpx.get(f"https://itch.io/jam{jam_id}/entries.json").json()
+#entries = httpx.get(f"https://itch.io/jam{jam_id}/entries.json").json()
 
-print(json.dumps(entries, ensure_ascii=False, ident=4))
+print(jam_id)
+
+#print(json.dumps(entries, ensure_ascii=False, indent=4))
+
+#print(page.text)
